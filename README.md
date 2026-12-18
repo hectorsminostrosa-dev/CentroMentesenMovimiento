@@ -16,7 +16,7 @@ Es una página estática: `index.html` con su CSS y JS incluidos, más las imág
 - `favicon.*`, `apple-touch-icon.png`, `icon-*.png`, `site.webmanifest` — íconos
 - `og.jpg` — imagen al compartir el link
 - `robots.txt`, `sitemap.xml` — para Google
-- `netlify.toml` — cabeceras de seguridad
+- `_headers` — cabeceras de seguridad (Cloudflare Pages)
 
 ## Cosas que se editan a mano en `index.html`
 
@@ -27,4 +27,4 @@ Es una página estática: `index.html` con su CSS y JS incluidos, más las imág
 
 ## Publicación
 
-Está en Netlify, conectado a este repo: cada push a `main` se publica solo. Dominio: mentesenmovimiento.cl (DNS de Netlify).
+Está en Cloudflare Pages (proyecto `centromentesenmovimiento`), conectado a este repo: cada push a `main` se publica solo. Dominio: mentesenmovimiento.cl (DNS en Cloudflare). Plan gratis: hasta 500 publicaciones al mes.
