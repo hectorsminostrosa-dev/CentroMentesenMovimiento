@@ -10,13 +10,21 @@ Es una página estática: `index.html` con su CSS y JS incluidos, más las imág
 - `logo.webp` — logo oficial
 - `fachada.webp` — foto de la fachada (sección "Dónde estamos")
 - `equipo/` — aquí van las fotos del equipo
+- `privacidad.html`, `terminos.html` — textos legales en BORRADOR: completar los [RELLENAR] y revisarlos con un abogado
+- `404.html` — página de error propia
+- `fonts/` — tipografías alojadas en la propia web (sin Google Fonts)
+- `favicon.*`, `apple-touch-icon.png`, `icon-*.png`, `site.webmanifest` — íconos
+- `og.jpg` — imagen al compartir el link
+- `robots.txt`, `sitemap.xml` — para Google
+- `netlify.toml` — cabeceras de seguridad
 
 ## Cosas que se editan a mano en `index.html`
 
 - **Fotos del equipo:** sube cada foto a `equipo/` (vertical 4:5, .webp o .jpg) y escribe la ruta en el campo `foto` de esa persona en la lista `T`, por ejemplo `foto:"equipo/veronica.webp"`.
 - **Posts de Instagram:** pega las URLs de las publicaciones en `const IG_POSTS = []`.
-- El mapa de Google se carga solo cuando la página está en un dominio propio.
+- El mapa de Google y las publicaciones de Instagram se cargan solo cuando la persona hace clic (dejan cookies de terceros).
+- **Analítica:** al final de `index.html` está comentado el código de Cloudflare Web Analytics (sin cookies). Pega el token y descoméntalo.
 
-## Publicar en Vercel
+## Publicación
 
-Importa este repositorio en vercel.com → New Project. No hace falta configurar nada: Framework "Other", sin comando de build.
+Está en Netlify, conectado a este repo: cada push a `main` se publica solo. Dominio: mentesenmovimiento.cl (DNS de Netlify).
