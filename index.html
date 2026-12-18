@@ -182,7 +182,8 @@ ul.list{list-style:none;margin:0;padding:0}
 .team{padding:clamp(64px,9vw,120px) 0}
 .team h2{font-size:clamp(36px,4.4vw,52px);font-weight:800}
 .team .intro{margin-top:16px;color:var(--ink2);max-width:36em;font-size:18px}
-.people{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:40px clamp(20px,3vw,32px)}
+.tgroup{font:700 clamp(24px,2.6vw,30px)/1.15 var(--t);margin:56px 0 0;padding-bottom:12px;border-bottom:2px solid var(--line)}
+.people{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:40px clamp(20px,3vw,32px)}
 .ph-slot{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--t)}
 .ph-slot svg,.ph-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .people b{display:block;font:700 21px/1.2 var(--t);margin-top:16px}
@@ -194,7 +195,10 @@ ul.list{list-style:none;margin:0;padding:0}
   <div class="wrap">
     <h2>Nuestro equipo</h2>
     <p class="intro">Las personas que acompañan cada día el proceso de niños, niñas y sus familias.</p>
-    <ul class="people" id="team"></ul>
+    <h3 class="tgroup">Administración</h3>
+    <ul class="people" id="teamAdmin"></ul>
+    <h3 class="tgroup">Equipo terapéutico</h3>
+    <ul class="people" id="teamTer"></ul>
   </div>
 </section>
 
@@ -360,14 +364,14 @@ footer a{text-underline-offset:3px}
   // Equipo. Para poner la foto de alguien, sube la imagen junto al index.html
   // (por ejemplo equipo/veronica.webp, vertical 4:5) y escribe la ruta en "foto".
   const T = [
-    {n:"Verónica San Martín", r:"Educadora diferencial", f:1, foto:"", c:"#EA278D", t:"var(--magbg-s)"},
-    {n:"Jessica Almarza", r:"Administradora", f:1, foto:"", c:"#EA278D", t:"var(--magbg-s)"},
-    {n:"Gerardo Kina", r:"Administrador", foto:"", c:"#EA278D", t:"var(--magbg-s)"},
-    {n:"Natalia Zapata", r:"Terapeuta ocupacional", foto:"", c:"#F28735", t:"var(--narss)"},
-    {n:"Paula Barrios", r:"Fonoaudióloga", foto:"", c:"#F28735", t:"var(--narss)"},
-    {n:"Christina de Los Rios", r:"Psicóloga", foto:"", c:"#519A8C", t:"var(--verdes)"},
-    {n:"Francisca Berrios", r:"Psicóloga", foto:"", c:"#519A8C", t:"var(--verdes)"},
-    {n:"Paulina Jara", r:"Trabajadora social", foto:"", c:"#C95B84", t:"var(--malva-s)"}
+    {g:"admin", n:"Jessica Almarza", r:"Administradora", f:1, foto:"", c:"#EA278D", t:"var(--magbg-s)"},
+    {g:"admin", n:"Gerardo Kina", r:"Administrador", foto:"", c:"#EA278D", t:"var(--magbg-s)"},
+    {g:"ter", n:"Verónica San Martín", r:"Educadora diferencial", f:1, foto:"", c:"#EA278D", t:"var(--magbg-s)"},
+    {g:"ter", n:"Natalia Zapata", r:"Terapeuta ocupacional", foto:"", c:"#F28735", t:"var(--narss)"},
+    {g:"ter", n:"Paula Barrios", r:"Fonoaudióloga", foto:"", c:"#F28735", t:"var(--narss)"},
+    {g:"ter", n:"Christina de Los Rios", r:"Psicóloga", foto:"", c:"#519A8C", t:"var(--verdes)"},
+    {g:"ter", n:"Francisca Berrios", r:"Psicóloga", foto:"", c:"#519A8C", t:"var(--verdes)"},
+    {g:"ter", n:"Paulina Jara", r:"Trabajadora social", foto:"", c:"#C95B84", t:"var(--malva-s)"}
   ];
   const esc = x => String(x).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
   const silueta = (c, k) => `<svg viewBox="0 0 200 250" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ink)">
@@ -376,11 +380,13 @@ footer a{text-underline-offset:3px}
       <circle cx="100" cy="116" r="40" fill="var(--card)"/>
       <path d="M${150+k%2*8} 62l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#FFF114" stroke-width="3"/>
     </svg>`;
-  document.getElementById('team').innerHTML = T.map((p, k) =>
+  const card = (p, k) =>
     `<li><div class="ph-slot" style="--t:${p.t}">${p.foto
         ? `<img src="${esc(p.foto)}" alt="${esc(p.n)}, ${esc(p.r)}" loading="lazy">`
         : silueta(p.c, k)}</div>
-     <b>${esc(p.n)}</b><small>${esc(p.r)}</small>${p.f ? '<em>Fundadora</em>' : ''}</li>`).join('');
+     <b>${esc(p.n)}</b><small>${esc(p.r)}</small>${p.f ? '<em>Fundadora</em>' : ''}</li>`;
+  document.getElementById('teamAdmin').innerHTML = T.filter(p => p.g === 'admin').map(card).join('');
+  document.getElementById('teamTer').innerHTML = T.filter(p => p.g === 'ter').map((p, k) => card(p, k + 2)).join('');
 
   // Mapa de Google: se carga solo cuando la persona lo pide (Google deja cookies).
   // En la vista previa de Claude no se ofrece, porque ahí los mapas externos están bloqueados.
