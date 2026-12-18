@@ -15,6 +15,8 @@
 <meta property="og:image" content="https://centromentesenmov.netlify.app/fachada.webp">
 <meta name="geo.region" content="CL-CO">
 <meta name="geo.placename" content="Coquimbo">
+<meta name="geo.position" content="-29.9624429;-71.3048134">
+<meta name="ICBM" content="-29.9624429, -71.3048134">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,6 +34,7 @@
     "addressRegion": "Región de Coquimbo",
     "addressCountry": "CL"
   },
+  "geo": {"@type": "GeoCoordinates", "latitude": -29.9624429, "longitude": -71.3048134},
   "areaServed": ["Coquimbo", "La Serena", "Región de Coquimbo"],
   "sameAs": ["https://www.instagram.com/centromentesenmovimiento/"],
   "hasMap": "https://share.google/pdDTkdiA1focFfUcR"
@@ -363,7 +366,7 @@ footer a{text-underline-offset:3px}
   // Mapa de Google: se carga en tu propio dominio. En la vista previa de Claude se ve el mapa ilustrado.
   if (!self.claude && /^https?:$/.test(location.protocol) && !/claude|anthropic/.test(location.hostname)) {
     const f = document.createElement('iframe');
-    f.src = 'https://www.google.com/maps?q=' + encodeURIComponent('Río Lauca 3493, Villa del Mar, Peñuelas, Coquimbo, Chile') + '&z=16&output=embed';
+    f.src = 'https://www.google.com/maps?q=-29.9624429,-71.3048134&z=16&hl=es&output=embed';
     f.title = 'Mapa: Río Lauca 3493, Peñuelas, Coquimbo';
     f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
     const m = document.getElementById('map'); m.appendChild(f); m.classList.add('live');
