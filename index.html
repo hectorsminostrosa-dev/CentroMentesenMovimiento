@@ -488,20 +488,16 @@ footer a{text-underline-offset:3px}
   dlg.addEventListener('click', e => { if (e.target === dlg) morph(from, false); });
   dlg.addEventListener('cancel', e => { e.preventDefault(); morph(from, false); });
 
-  // Mapa de Google: se carga solo cuando la persona lo pide (Google deja cookies).
-  // En la vista previa de Claude no se ofrece, porque ahí los mapas externos están bloqueados.
+  // Mapa de Google: se carga solo (con carga diferida) cuando la web está en su dominio.
+  // En la vista previa de Claude no se carga, porque ahí los mapas externos están bloqueados.
   const map = document.getElementById('map');
   if (!self.claude && /^https?:$/.test(location.protocol) && !/claude|anthropic/.test(location.hostname)) {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'pill load'; b.textContent = 'Ver mapa de Google';
-    b.addEventListener('click', () => {
-      const f = document.createElement('iframe');
-      f.src = 'https://www.google.com/maps?q=-29.9624429,-71.3048134&z=16&hl=es&output=embed';
-      f.title = 'Mapa: Río Lauca 3493, Peñuelas, Coquimbo';
-      f.referrerPolicy = 'no-referrer-when-downgrade';
-      map.appendChild(f); map.classList.add('live');
-    });
-    map.appendChild(b);
+    const f = document.createElement('iframe');
+    f.src = 'https://www.google.com/maps?q=-29.9624429,-71.3048134&z=16&hl=es&output=embed';
+    f.title = 'Mapa: Río Lauca 3493, Peñuelas, Coquimbo';
+    f.loading = 'lazy';
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    map.appendChild(f); map.classList.add('live');
   }
 
   // Widget de Instagram.
