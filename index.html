@@ -190,6 +190,28 @@ ul.list{list-style:none;margin:0;padding:0}
 .ph-slot svg,.ph-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .people b{display:block;font:700 21px/1.2 var(--t);margin-top:16px}
 .people small{display:block;font-size:16px;color:var(--ink2);margin-top:4px}
+.pbtn{all:unset;display:block;width:100%;cursor:pointer;border-radius:28px;text-align:center}
+.pbtn .ph-slot,.pbtn b,.pbtn small{display:block}
+.pbtn:focus-visible{outline:3px solid var(--nar);outline-offset:6px}
+.pbtn .ph-slot{transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
+.pbtn:hover .ph-slot{transform:translateY(-4px);box-shadow:0 16px 30px -18px rgba(60,20,40,.45)}
+.pbtn .more{display:block;margin-top:8px;font-size:14px;font-weight:700;color:var(--magp);text-decoration:underline;text-underline-offset:3px}
+dialog.pro{border:0;padding:0;border-radius:32px;width:min(700px,calc(100% - 32px));max-height:calc(100dvh - 32px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(40,10,30,.5)}
+dialog.pro::backdrop{background:rgba(42,42,41,.55)}
+dialog.pro.pop[open]{animation:pop .3s cubic-bezier(.16,1,.3,1)}
+::view-transition-group(pro-card),::view-transition-group(pro-ph),::view-transition-group(pro-name){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(pro-card),::view-transition-new(pro-card){height:100%;width:100%;object-fit:fill}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.pro .in{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:28px;padding:32px;align-items:start}
+.pro .ph-slot{border-radius:22px}
+.pro h3{font:800 clamp(26px,3vw,32px)/1.05 var(--t);margin:4px 40px 0 0}
+.pro .role{display:inline-block;margin-top:10px;font-weight:700;font-size:14px;padding:3px 12px;border-radius:999px;background:var(--t);color:var(--ink)}
+.pro .desc{margin-top:16px;color:var(--ink2);font-size:16px;line-height:1.55}
+.pro .desc p+p{margin-top:10px}
+.pro .wa{display:flex;justify-content:center;margin-top:22px;background:#25D366;color:#0B3D1F}
+.pro .wa:hover{background:#1EBE5B}
+.pro .x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center}
+@media(max-width:520px){.pro .in{grid-template-columns:1fr;padding:22px}.pro .ph-slot{width:120px}.pro .wa{width:100%}}
 .people em{display:inline-block;font-style:normal;font-weight:700;font-size:13px;margin-top:8px;padding:2px 10px;border-radius:999px;background:var(--narss);color:var(--narp)}
 @media(max-width:520px){.people{gap:28px 14px}.people li{flex-basis:calc((100% - 14px)/2)}.people b{font-size:18px}.people small{font-size:14px}.ph-slot{border-radius:20px}}
 </style>
@@ -202,6 +224,18 @@ ul.list{list-style:none;margin:0;padding:0}
     <h3 class="tgroup">Equipo terapéutico</h3>
     <ul class="people" id="teamTer"></ul>
   </div>
+  <dialog class="pro" id="proDlg" aria-labelledby="proName">
+    <button class="x" type="button" id="proClose" aria-label="Cerrar">×</button>
+    <div class="in">
+      <div class="ph-slot" id="proPh"></div>
+      <div>
+        <h3 id="proName"></h3>
+        <span class="role" id="proRole"></span>
+        <div class="desc" id="proDesc"></div>
+        <a class="pill wa" id="proWa" href="#" target="_blank" rel="noopener"></a>
+      </div>
+    </div>
+  </dialog>
 </section>
 
 <style>
@@ -368,12 +402,12 @@ footer a{text-underline-offset:3px}
   const T = [
     {g:"admin", n:"Jessica Almarza", r:"Administradora", f:1, foto:"", c:"#EA278D", t:"var(--magbg-s)"},
     {g:"admin", n:"Gerardo Kina", r:"Administrador", foto:"", c:"#EA278D", t:"var(--magbg-s)"},
-    {g:"ter", n:"Verónica San Martín", r:"Educadora diferencial", f:1, foto:"", c:"#EA278D", t:"var(--magbg-s)"},
-    {g:"ter", n:"Natalia Zapata", r:"Terapeuta ocupacional", foto:"", c:"#F28735", t:"var(--narss)"},
-    {g:"ter", n:"Paula Barrios", r:"Fonoaudióloga", foto:"", c:"#F28735", t:"var(--narss)"},
-    {g:"ter", n:"Christina de Los Rios", r:"Psicóloga", foto:"", c:"#519A8C", t:"var(--verdes)"},
-    {g:"ter", n:"Francisca Berrios", r:"Psicóloga", foto:"", c:"#519A8C", t:"var(--verdes)"},
-    {g:"ter", n:"Paulina Jara", r:"Trabajadora social", foto:"", c:"#C95B84", t:"var(--malva-s)"}
+    {g:"ter", n:"Verónica San Martín", d:"Especialista en discapacidad intelectual y magíster en Dirección y Liderazgo para la Gestión Educacional. Evalúa e interviene en el aprendizaje de niños, niñas y adolescentes con TEA, TDAH, discapacidad intelectual y dificultades de aprendizaje. Asesora a familias y colegios en inclusión.", r:"Educadora diferencial", f:1, foto:"", c:"#EA278D", t:"var(--magbg-s)"},
+    {g:"ter", n:"Natalia Zapata", d:"Evalúa e interviene para potenciar la autonomía y las habilidades sensoriales, cognitivas, motoras y sociales de niños, niñas y adolescentes. Tiene formación en estimulación temprana, integración sensorial y TEA, con un enfoque integral y respetuoso de la neurodiversidad.", r:"Terapeuta ocupacional", foto:"", c:"#F28735", t:"var(--narss)"},
+    {g:"ter", n:"Paula Barrios", d:"Evalúa e interviene en habla, lenguaje y comunicación, con foco en estimulación temprana, adquisición del lenguaje y lectoescritura. Tiene formación en tartamudez, apraxia infantil y necesidades educativas especiales. También atiende a adultos en limpieza de oídos y extracción de cerumen.", r:"Fonoaudióloga", foto:"", c:"#F28735", t:"var(--narss)"},
+    {g:"ter", n:"Christina de Los Rios", d:"Especialista en atención infanto-juvenil, con formación en depresión, ansiedad y otros trastornos del ánimo, regulación emocional y procesos de duelo. Acompaña a niños, niñas y adolescentes a reconocer y manejar sus emociones en los momentos difíciles de su desarrollo.", r:"Psicóloga", foto:"", c:"#519A8C", t:"var(--verdes)"},
+    {g:"ter", n:"Francisca Berríos", d:"Especializada en Terapia Cognitivo Conductual, con certificación en evaluación cognitiva WISC-V (UC). Atiende a niños, adolescentes y adultos según su ritmo, en ansiedad, estrés, regulación emocional, autoestima, duelo, problemas conductuales y evaluación infanto-juvenil.", r:"Psicóloga", foto:"", c:"#519A8C", t:"var(--verdes)"},
+    {g:"ter", n:"Paulina Jara", d:"Acompaña a niños, niñas, adolescentes y sus familias desde lo psicosocial. Orienta en la credencial de discapacidad y el acceso a beneficios sociales, y acompaña procesos ante Tribunales de Familia por vulneración de derechos, fortaleciendo el bienestar familiar y las redes de apoyo.", r:"Trabajadora social", foto:"", c:"#C95B84", t:"var(--malva-s)"}
   ];
   const esc = x => String(x).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
   const silueta = (c, k) => `<svg viewBox="0 0 200 250" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ink)">
@@ -388,7 +422,71 @@ footer a{text-underline-offset:3px}
         : silueta(p.c, k)}</div>
      <b>${esc(p.n)}</b><small>${esc(p.r)}</small>${p.f ? '<em>Fundadora</em>' : ''}</li>`;
   document.getElementById('teamAdmin').innerHTML = T.filter(p => p.g === 'admin').map(card).join('');
-  document.getElementById('teamTer').innerHTML = T.filter(p => p.g === 'ter').map((p, k) => card(p, k + 2)).join('');
+  const ter = T.filter(p => p.g === 'ter');
+  const slot = (p, k) => p.foto
+    ? `<img src="${esc(p.foto)}" alt="${esc(p.n)}, ${esc(p.r)}" loading="lazy">`
+    : silueta(p.c, k);
+  document.getElementById('teamTer').innerHTML = ter.map((p, k) =>
+    `<li><button class="pbtn" type="button" data-i="${k}" aria-haspopup="dialog">
+       <span class="ph-slot" style="--t:${p.t}">${slot(p, k + 2)}</span>
+       <b>${esc(p.n)}</b><small>${esc(p.r)}</small>${p.f ? '<em>Fundadora</em>' : ''}
+       <span class="more">Conocer más</span></button></li>`).join('');
+
+  // Ventana de cada profesional
+  const dlg = document.getElementById('proDlg');
+  const first = n => n.split(' ')[0];
+  document.getElementById('teamTer').addEventListener('click', e => {
+    const b = e.target.closest('.pbtn'); if (!b) return;
+    const k = +b.dataset.i, p = ter[k];
+    const ph = document.getElementById('proPh');
+    ph.style.setProperty('--t', p.t); ph.innerHTML = slot(p, k + 2);
+    document.getElementById('proName').textContent = p.n;
+    const role = document.getElementById('proRole');
+    role.textContent = p.r; role.style.setProperty('--t', p.t);
+    document.getElementById('proDesc').innerHTML = (p.d || '').split('\n').filter(Boolean).map(t => `<p>${esc(t)}</p>`).join('');
+    const wa = document.getElementById('proWa');
+    wa.textContent = 'Agenda una hora con ' + first(p.n);
+    wa.href = 'https://wa.me/56948889680?text=' + encodeURIComponent(`Hola, quiero agendar una hora con ${first(p.n)} (${p.r}).`);
+    morph(b, true);
+  });
+
+  // Morph: la tarjeta tocada se transforma en la ventana (View Transitions); sin soporte, aparece con un fundido.
+  let from = null;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const names = (card, on) => {
+    if (!card) return;
+    card.style.viewTransitionName = on ? 'pro-card' : '';
+    card.querySelector('.ph-slot').style.viewTransitionName = on ? 'pro-ph' : '';
+    card.querySelector('b').style.viewTransitionName = on ? 'pro-name' : '';
+  };
+  const dlgNames = on => {
+    dlg.style.viewTransitionName = on ? 'pro-card' : '';
+    document.getElementById('proPh').style.viewTransitionName = on ? 'pro-ph' : '';
+    document.getElementById('proName').style.viewTransitionName = on ? 'pro-name' : '';
+  };
+  const show = () => { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); };
+  function morph(card, open) {
+    if (open) from = card;
+    if (!document.startViewTransition || calm) {
+      dlg.classList.add('pop');
+      open ? show() : dlg.close();
+      if (!open) from?.focus();
+      return;
+    }
+    dlg.classList.remove('pop');
+    if (open) {
+      names(from, true);
+      const t = document.startViewTransition(() => { names(from, false); dlgNames(true); show(); });
+      t.finished.finally(() => dlgNames(false));
+    } else {
+      dlgNames(true);
+      const t = document.startViewTransition(() => { dlgNames(false); dlg.close(); names(from, true); });
+      t.finished.finally(() => { names(from, false); from?.focus({preventScroll:true}); });
+    }
+  }
+  document.getElementById('proClose').addEventListener('click', () => morph(from, false));
+  dlg.addEventListener('click', e => { if (e.target === dlg) morph(from, false); });
+  dlg.addEventListener('cancel', e => { e.preventDefault(); morph(from, false); });
 
   // Mapa de Google: se carga solo cuando la persona lo pide (Google deja cookies).
   // En la vista previa de Claude no se ofrece, porque ahí los mapas externos están bloqueados.
