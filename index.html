@@ -6,11 +6,13 @@
 <title>Centro de terapias TEA y TDAH en Coquimbo y La Serena | Mentes en Movimiento</title>
 <meta name="claude:search" content="Página de inicio de un centro de terapias en Coquimbo, cerca de La Serena, para niños y niñas con TEA y TDAH y sus familias. Presenta sus servicios (psicología, fonoaudiología, terapia ocupacional, educación diferencial y trabajo social), su equipo de profesionales, un acceso a su Instagram, su dirección en Peñuelas, Coquimbo, con una foto de la fachada y un mapa, y un botón flotante para escribir por WhatsApp. Diseño alegre con manchas de color magenta, verde y naranja, trazos negros redondeados y el logo ilustrado del centro. Landing page, sitio web de centro terapéutico.">
 <meta name="description" content="Centro de terapias para niños y niñas con TEA y TDAH en la Región de Coquimbo. Psicología, fonoaudiología, terapia ocupacional, educación diferencial y trabajo social en Peñuelas, Coquimbo, a minutos de La Serena.">
+<link rel="canonical" href="https://centromentesenmov.netlify.app/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://centromentesenmov.netlify.app/">
 <meta property="og:locale" content="es_CL">
 <meta property="og:title" content="Mentes en Movimiento: centro de terapias TEA y TDAH en Coquimbo y La Serena">
 <meta property="og:description" content="Psicología, fonoaudiología, terapia ocupacional, educación diferencial y trabajo social en Peñuelas, Coquimbo, a minutos de La Serena.">
-<meta property="og:image" content="fachada.webp">
+<meta property="og:image" content="https://centromentesenmov.netlify.app/fachada.webp">
 <meta name="geo.region" content="CL-CO">
 <meta name="geo.placename" content="Coquimbo">
 <script type="application/ld+json">
@@ -19,8 +21,9 @@
   "@type": "MedicalBusiness",
   "name": "Centro Mentes en Movimiento",
   "description": "Centro de terapias para niños y niñas con TEA y TDAH y sus familias en la Región de Coquimbo: psicología infantil y adulto, fonoaudiología, terapia ocupacional, educación diferencial y trabajo social.",
-  "image": "fachada.webp",
-  "logo": "logo.webp",
+  "url": "https://centromentesenmov.netlify.app/",
+  "image": "https://centromentesenmov.netlify.app/fachada.webp",
+  "logo": "https://centromentesenmov.netlify.app/logo.webp",
   "telephone": "+56948889680",
   "address": {
     "@type": "PostalAddress",
@@ -360,7 +363,7 @@ footer a{text-underline-offset:3px}
   // Mapa de Google: se carga en tu propio dominio. En la vista previa de Claude se ve el mapa ilustrado.
   if (!self.claude && /^https?:$/.test(location.protocol) && !/claude|anthropic/.test(location.hostname)) {
     const f = document.createElement('iframe');
-    f.src = 'https://www.google.com/maps?q=' + encodeURIComponent('Río Lauca 3493, Villa del Mar, Peñuelas, Coquimbo, Chile') + '&output=embed';
+    f.src = 'https://www.google.com/maps?q=' + encodeURIComponent('Río Lauca 3493, Villa del Mar, Peñuelas, Coquimbo, Chile') + '&z=16&output=embed';
     f.title = 'Mapa: Río Lauca 3493, Peñuelas, Coquimbo';
     f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
     const m = document.getElementById('map'); m.appendChild(f); m.classList.add('live');
