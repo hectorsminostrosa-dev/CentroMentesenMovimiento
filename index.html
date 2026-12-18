@@ -183,13 +183,15 @@ ul.list{list-style:none;margin:0;padding:0}
 .team h2{font-size:clamp(36px,4.4vw,52px);font-weight:800}
 .team .intro{margin-top:16px;color:var(--ink2);max-width:36em;font-size:18px}
 .tgroup{font:700 clamp(24px,2.6vw,30px)/1.15 var(--t);margin:56px 0 0;padding-bottom:12px;border-bottom:2px solid var(--line)}
-.people{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:40px clamp(20px,3vw,32px)}
+.people{list-style:none;margin:28px auto 0;padding:0;max-width:940px;display:flex;flex-wrap:wrap;justify-content:center;gap:40px 32px}
+.people li{flex:0 0 calc((100% - 64px)/3);text-align:center}
+.tgroup{text-align:center}
 .ph-slot{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--t)}
 .ph-slot svg,.ph-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .people b{display:block;font:700 21px/1.2 var(--t);margin-top:16px}
 .people small{display:block;font-size:16px;color:var(--ink2);margin-top:4px}
 .people em{display:inline-block;font-style:normal;font-weight:700;font-size:13px;margin-top:8px;padding:2px 10px;border-radius:999px;background:var(--narss);color:var(--narp)}
-@media(max-width:520px){.people{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.people b{font-size:18px}.people small{font-size:14px}.ph-slot{border-radius:20px}}
+@media(max-width:520px){.people{gap:28px 14px}.people li{flex-basis:calc((100% - 14px)/2)}.people b{font-size:18px}.people small{font-size:14px}.ph-slot{border-radius:20px}}
 </style>
 <section class="team" id="equipo">
   <div class="wrap">
