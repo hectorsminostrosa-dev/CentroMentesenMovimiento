@@ -31,4 +31,4 @@ Está en Cloudflare Pages (proyecto `centromentesenmovimiento`), conectado a est
 
 ## Medición
 
-`medicion.js` anota en `dataLayer` cada sección vista y cada clic a WhatsApp, Instagram y Cómo llegar. Carga Google Tag Manager (GTM-MLK6TMWQ) solo en mentesenmovimiento.cl, con el consentimiento denegado por defecto. Falta el aviso de cookies que lo active y actualizar `privacidad.html`. Un botón nuevo de WhatsApp necesita `data-boton="..."`.
+`medicion.js` anota en `dataLayer` cada sección vista y cada clic a WhatsApp, Instagram y Cómo llegar. Carga Google Tag Manager (GTM-MLK6TMWQ, que incluye GA4 G-9WZKXMC7C2) solo en mentesenmovimiento.cl y solo si la persona acepta el aviso de cookies. Un botón nuevo de WhatsApp necesita `data-boton="..."`.
