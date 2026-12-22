@@ -28,3 +28,7 @@ Es una página estática: `index.html` con su CSS y JS incluidos, más las imág
 ## Publicación
 
 Está en Cloudflare Pages (proyecto `centromentesenmovimiento`), conectado a este repo: cada push a `main` se publica solo. Dominio: mentesenmovimiento.cl (DNS en Cloudflare). Plan gratis: hasta 500 publicaciones al mes.
+
+## Medición
+
+`medicion.js` anota en `dataLayer` cada sección vista y cada clic a WhatsApp, Instagram y Cómo llegar. No envía nada mientras `GTM_ID` esté vacío. Antes de llenarlo, actualizar `privacidad.html` y poner el aviso de cookies. Un botón nuevo de WhatsApp necesita `data-boton="..."`.
