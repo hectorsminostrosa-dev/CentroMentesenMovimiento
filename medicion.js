@@ -1,10 +1,11 @@
 /* Flujo web Mentes en Movimiento.
-   Anota en dataLayer cada sección vista y cada clic.
-   Mientras GTM_ID esté vacío no se envía nada a nadie: los datos quedan solo en la página abierta.
-   Antes de llenarlo: actualizar privacidad.html y poner el aviso de cookies.
+   Anota en dataLayer cada sección vista y cada clic, y carga Google Tag Manager.
+   El consentimiento parte denegado: Analytics y Ads no instalan cookies hasta que la persona acepte.
+   Cuando exista el aviso de cookies, al aceptar debe llamar a:
+     gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted' });
    Nunca agregar aquí nombre, teléfono, correo, RUT, diagnóstico ni el texto del mensaje. */
 (() => {
-  const GTM_ID = ''; // GTM-XXXXXXX
+  const GTM_ID = 'GTM-MLK6TMWQ';
 
   const PASOS = [ // selector, web_etapa, evento de vista
     ['#inicio',     'portada',    'web_portada_vista'],
@@ -30,7 +31,12 @@
     web_boton: undefined, web_profesional: undefined
   }, extra));
 
-  if (GTM_ID) {
+  // Solo en el dominio real, para no mezclar pruebas con visitas.
+  if (GTM_ID && /(^|\.)mentesenmovimiento\.cl$/.test(location.hostname)) {
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', {
+      analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+    });
     window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
     const s = document.createElement('script');
     s.async = true;
